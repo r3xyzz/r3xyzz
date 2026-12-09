@@ -1,0 +1,139 @@
+# Genera las tarjetas del README (stats, lenguajes, racha, trofeos, proyectos y serpiente)
+# y las guarda en la carpeta profile/ de este repo. Así el perfil no depende de que
+# los servidores públicos (que se caen seguido) estén en línea cuando alguien lo visita.
+# Si un servicio falla, se mantiene la última versión buena de esa tarjeta.
+
+name: Actualizar tarjetas del perfil
+
+on:
+  schedule:
+    - cron: "0 */6 * * *" # cada 6 horas
+  workflow_dispatch: # botón "Run workflow" en la pestaña Actions
+  push:
+    paths:
+      - ".github/workflows/profile-cards.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: true
+
+env:
+  CARD_STYLE: theme=tokyonight&hide_border=true&locale=es
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      # ---------- Estadísticas y lenguajes ----------
+      - name: Estadísticas
+        uses: stats-organization/github-readme-stats-action@v2
+        continue-on-error: true
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&${{ env.CARD_STYLE }}
+          path: profile/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Lenguajes más usados
+        uses: stats-organization/github-readme-stats-action@v2
+        continue-on-error: true
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&${{ env.CARD_STYLE }}
+          path: profile/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      # ---------- Proyectos destacados (cambia el repo= para mostrar otros) ----------
+      - name: Proyecto 1
+        uses: stats-organization/github-readme-stats-action@v2
+        continue-on-error: true
+        with:
+          card: pin
+          options: username=${{ github.repository_owner }}&repo=VTMLogisticsDashboardDesign&description_lines_count=3&${{ env.CARD_STYLE }}
+          path: profile/pin-1.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Proyecto 2
+        uses: stats-organization/github-readme-stats-action@v2
+        continue-on-error: true
+        with:
+          card: pin
+          options: username=${{ github.repository_owner }}&repo=Prototipo-Sistema-de-Gestion-Remoto-MiniServer-ET&description_lines_count=3&${{ env.CARD_STYLE }}
+          path: profile/pin-2.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Proyecto 3
+        uses: stats-organization/github-readme-stats-action@v2
+        continue-on-error: true
+        with:
+          card: pin
+          options: username=${{ github.repository_owner }}&repo=-VISTA-CLIENTE-Prototipo-Mascota-Feliz&description_lines_count=3&${{ env.CARD_STYLE }}
+          path: profile/pin-3.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Proyecto 4
+        uses: stats-organization/github-readme-stats-action@v2
+        continue-on-error: true
+        with:
+          card: pin
+          options: username=${{ github.repository_owner }}&repo=Proyecto-app-movil-Et-AraV2&description_lines_count=3&${{ env.CARD_STYLE }}
+          path: profile/pin-4.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      # ---------- Racha y trofeos (se descargan y se guardan como respaldo) ----------
+      - name: Racha y trofeos
+        continue-on-error: true
+        env:
+          GH_USER: ${{ github.repository_owner }}
+        run: |
+          # descarga la primera URL que responda con un SVG válido; si ninguna responde, deja la tarjeta anterior
+          fetch_card() {
+            out="$1"; shift
+            for url in "$@"; do
+              if curl -fsSL --retry 2 --max-time 60 "$url" -o card.tmp && grep -q "<svg" card.tmp; then
+                mv card.tmp "$out"; echo "OK  $out"; return 0
+              fi
+            done
+            rm -f card.tmp
+            echo "::warning::No se pudo actualizar $out; se mantiene la versión anterior"
+          }
+
+          fetch_card profile/streak.svg \
+            "https://streak-stats.demolab.com/?user=$GH_USER&theme=tokyonight&hide_border=true&locale=es"
+
+          TROPHY="?username=$GH_USER&theme=tokyonight&no-frame=true&no-bg=true&rank=SECRET,SSS,SS,S,AAA,AA,A,B,C&column=4&margin-w=15&margin-h=15"
+          fetch_card profile/trophies.svg \
+            "https://github-trophies.vercel.app/$TROPHY" \
+            "https://github-profile-trophy-kappa.vercel.app/$TROPHY" \
+            "https://github-profile-trophy.vercel.app/$TROPHY"
+
+      # ---------- Serpiente que se come tus contribuciones ----------
+      - name: Serpiente de contribuciones
+        uses: Platane/snk/svg-only@v3
+        continue-on-error: true
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            profile/snake.svg
+            profile/snake-dark.svg?palette=github-dark
+
+      # ---------- Guardar ----------
+      - name: Guardar tarjetas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "chore: actualizar tarjetas del perfil"
+          git push
