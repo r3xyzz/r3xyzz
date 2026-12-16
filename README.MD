@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=70A5FD&center=true&vCenter=true&width=600&lines=Estudiante+de+Ingenier%C3%ADa+en+Inform%C3%A1tica;Desarrollo+Web+y+Apps+M%C3%B3viles;Python+%C2%B7+TypeScript+%C2%B7+Java+%C2%B7+PHP;Vi%C3%B1a+del+Mar%2C+Chile;Siempre+aprendiendo+algo+nuevo" alt="Estudiante de Ingeniería en Informática" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=70A5FD&center=true&vCenter=true&width=600&lines=Ingeniero+en+Inform%C3%A1tica;Desarrollo+Web+y+Apps+M%C3%B3viles;Python+%C2%B7+TypeScript+%C2%B7+Rust+%C2%B7+Java+%C2%B7+PHP;Vi%C3%B1a+del+Mar%2C+Chile;Siempre+aprendiendo+algo+nuevo" alt="Ingeniero en Informática" />
 </p>
 
 <p align="center">
@@ -27,9 +27,9 @@
 
 ## 💫 Sobre mí
 
-Soy estudiante de **Ingeniería en Informática** en **Duoc UC**, en Viña del Mar, Chile 🇨🇱. Me apasionan la programación y el desarrollo web, y me gusta llevar lo que aprendo a proyectos reales: sistemas de gestión, dashboards y aplicaciones móviles. Creo en el aprendizaje continuo y siempre estoy buscando nuevas tecnologías que aprender.
+Soy **Ingeniero en Informática** de **Duoc UC**, en Viña del Mar, Chile 🇨🇱. Me apasionan la programación y el desarrollo web, y me gusta llevar lo que aprendo a proyectos reales: sistemas de gestión, dashboards, aplicaciones móviles y de escritorio. Creo en el aprendizaje continuo y siempre estoy buscando nuevas tecnologías que aprender.
 
-- 🔭 Actualmente trabajando en proyectos universitarios y personales
+- 🔭 Actualmente trabajando en proyectos profesionales y personales
 - 🌱 Aprendiendo nuevas tecnologías constantemente
 - 💬 Pregúntame sobre desarrollo web y programación
 - 📫 Contáctame por [LinkedIn](https://www.linkedin.com/in/ethan-silvestre-badia-8bb6b6279/)
@@ -40,12 +40,14 @@ Soy estudiante de **Ingeniería en Informática** en **Duoc UC**, en Viña del M
 
 <p align="center">
   <b>Lenguajes</b><br /><br />
-  <img src="https://skillicons.dev/icons?i=html,css,js,ts,java,py,php" alt="HTML, CSS, JavaScript, TypeScript, Java, Python, PHP" />
+  <img src="https://skillicons.dev/icons?i=html,css,js,ts,java,py,php,rust" alt="HTML, CSS, JavaScript, TypeScript, Java, Python, PHP, Rust" />
 </p>
 
 <p align="center">
   <b>Frameworks, bases de datos y herramientas</b><br /><br />
-  <img src="https://skillicons.dev/icons?i=angular,bootstrap,mysql,git,github" alt="Angular, Bootstrap, MySQL, Git, GitHub" />
+  <img src="https://skillicons.dev/icons?i=react,angular,tailwind,bootstrap,django,tauri" alt="React, Angular, Tailwind CSS, Bootstrap, Django, Tauri" />
+  <br />
+  <img src="https://skillicons.dev/icons?i=postgres,supabase,mysql,git,github" alt="PostgreSQL, Supabase, MySQL, Git, GitHub" />
   <br />
   <img src="https://img.shields.io/badge/Ionic-3880FF?style=for-the-badge&logo=ionic&logoColor=white" alt="Ionic" />
   <img src="./assets/oracle.svg" alt="Oracle" />
