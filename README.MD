@@ -100,16 +100,3 @@ Soy estudiante de **Ingeniería en Informática** en **Duoc UC**, en Viña del M
 
 ---
 
-## ✍️ Frase del día
-
-<p align="center">
-  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Frase aleatoria de programación" />
-</p>
-
-<p align="center">
-  <i>"El aprendizaje continuo es la clave del éxito en tecnología"</i> 🚀
-</p>
-
-<p align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:70a5fd,100:1a1b27&height=120&section=footer" alt="" />
-</p>
