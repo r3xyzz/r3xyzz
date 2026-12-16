@@ -19,10 +19,6 @@
   -->
 </p>
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=r3xyzz&label=Visitas&color=70a5fd&style=flat-square" alt="Visitas al perfil" />
-</p>
-
 ---
 
 ## 💫 Sobre mí
